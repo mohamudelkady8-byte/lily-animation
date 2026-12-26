@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>3D Dot Lily</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      background: #07050a;
+      overflow: hidden;
+      display: grid;
+      place-items: center;
+      height: 100vh;
+      font-family: "Cairo", "Tajawal", system-ui, sans-serif;
+    }
+    canvas {
+      width: 100vw;
+      height: 100vh;
+      display: block;
+      filter: contrast(1.12) saturate(1.25);
+    }
+    .message-box {
+      position: fixed;
+      bottom: clamp(28px, 7vh, 72px);
+      left: 50%;
+      transform: translateX(-50%);
+      text-align: center;
+      pointer-events: none;
+      z-index: 10;
+      padding: 0 18px;
+      width: 100%;
+    }
+    .apology {
+      font-size: clamp(26px, 6.2vw, 48px);
+      font-weight: 700;
+      color: #ffe8f6;
+      letter-spacing: 0.5px;
+      text-shadow:
+        0 0 10px rgba(255, 145, 215, 0.9),
+        0 0 26px rgba(215, 75, 175, 0.75),
+        0 0 52px rgba(135, 45, 165, 0.55);
+      opacity: 0;
+      transform: translateY(10px) scale(0.97);
+      transition: opacity 0.85s ease, transform 0.85s ease;
+    }
+    .apology.show {
+      opacity: 1;
+      transform: translateY(0) scale(1);
+    }
+    .sub-hint {
+      margin-top: 6px;
+      font-size: 12px;
+      color: rgba(255, 210, 238, 0.45);
+    }
+  </style>
+</head>
+<body>
+<canvas id="c"></canvas>
+
+<div class="message-box">
+  <div id="msg" class="apology show">سامحيني</div>
+  <div class="sub-hint">اضغط لتبديل الكلمة</div>
+</div>
+
+<script>
+const canvas = document.getElementById("c");
+const ctx = canvas.getContext("2d");
+
+let W, H, DPR;
+function resize() {
+  DPR = Math.min(window.devicePixelRatio || 1, 2);
+  W = canvas.width = Math.floor(innerWidth * DPR);
+  H = canvas.height = Math.floor(innerHeight * DPR);
+}
+resize();
+addEventListener("resize", resize);
+
+// توليد نقاط 3D لـ 3 وردات زنبق (بتلات + ساق)
+const points = [];
+const lilies = [
+  { x: -1.1, y: 0.4, z: -0.4, scale: 0.82, rotY: 0.4, phase: 0.0 },
+  { x:  0.1, y: 0.1, z:  0.3, scale: 1.05, rotY: -0.5, phase: 1.1 },
+  { x:  1.15,y: 0.55,z: -0.2, scale: 0.78, rotY: 1.2, phase: 2.0 }
+];
+
+function buildLily(cfg) {
+  const petals = 6;
+  for (let p = 0; p < petals; p++) {
+    const baseAngle = (p / petals) * Math.PI * 2;
+    const uSteps = 28;
+    const vSteps = 12;
+    for (let i = 0; i <= uSteps; i++) {
+      const u = i / uSteps;
+      const width = Math.sin(u * Math.PI) * (0.42 + 0.35 * u);
+      const curl = Math.pow(u, 2.2) * 0.95;
+      const lift = Math.sin(u * Math.PI * 0.85) * 1.45 - curl * 0.55;
+
+      for (let j = 0; j <= vSteps; j++) {
+        const v = (j / vSteps) * 2 - 1;
+        const localX = v * width;
+        const localZ = u * 1.55;
+        const localY = lift - Math.abs(v) * 0.14 * u;
+
+        const cosA = Math.cos(baseAngle + v * 0.25 * u);
+        const sinA = Math.sin(baseAngle + v * 0.25 * u);
+
+        let x = localX * cosA - localZ * sinA;
+        let z = localX * sinA + localZ * cosA;
+        let y = localY;
+
+        const cR = Math.cos(cfg.rotY), sR = Math.sin(cfg.rotY);
+        const rx = x * cR - z * sR;
+        const rz = x * sR + z * cR;
+
+        const isEdge = Math.abs(v) > 0.86 || i > uSteps - 2;
+        const isCore = u < 0.28;
+
+        points.push({
+          x: cfg.x + rx * cfg.scale,
+          y: cfg.y - y * cfg.scale,
+          z: cfg.z + rz * cfg.scale,
+          u,
+          isEdge,
+          isCore,
+          phase: cfg.phase + u * 2.2,
+          kind: "petal"
+        });
+      }
+    }
+  }
+
+  for (let i = 0; i < 95; i++) {
+    const t = i / 95;
+    const ang = t * 18;
+    const r = 0.06;
+    points.push({
+      x: cfg.x + Math.cos(ang) * r,
+      y: cfg.y + t * 3.6 * cfg.scale,
+      z: cfg.z + Math.sin(ang) * r,
+      u: t,
+      isEdge: false,
+      isCore: false,
+      phase: cfg.phase + t * 3,
+      kind: "stem"
+    });
+  }
+}
+lilies.forEach(buildLily);
+
+const smoke = Array.from({ length: 28 }, (_, i) => ({
+  x: Math.random(),
+  y: Math.random(),
+  r: 0.18 + Math.random() * 0.28,
+  speed: 0.00025 + Math.random() * 0.00035,
+  phase: i * 1.7
+}));
+
+function project(x, y, z, rotY, rotX) {
+  let c = Math.cos(rotY), s = Math.sin(rotY);
+  let x1 = x * c - z * s;
+  let z1 = x * s + z * c;
+
+  c = Math.cos(rotX); s = Math.sin(rotX);
+  let y2 = y * c - z1 * s;
+  let z2 = y * s + z1 * c;
+
+  const fov = 4.6;
+  const scale = fov / (fov + z2 + 3.2);
+  return {
+    sx: W * 0.5 + x1 * scale * Math.min(W, H) * 0.27,
+    sy: H * 0.52 + y2 * scale * Math.min(W, H) * 0.27,
+    scale,
+    z: z2
+  };
+}
+
+function drawSmoke(t) {
+  ctx.save();
+  ctx.globalCompositeOperation = "screen";
+  for (const p of smoke) {
+    const y = ((p.y - t * p.speed * 1000) % 1 + 1) % 1;
+    const x = p.x + Math.sin(t * 0.6 + p.phase) * 0.05;
+    const radius = p.r * Math.max(W, H);
+    const g = ctx.createRadialGradient(x * W, y * H, radius * 0.05, x * W, y * H, radius);
+    g.addColorStop(0, "rgba(215, 115, 185, 0.09)");
+    g.addColorStop(0.55, "rgba(110, 45, 130, 0.04)");
+    g.addColorStop(1, "rgba(0, 0, 0, 0)");
+    ctx.fillStyle = g;
+    ctx.beginPath();
+    ctx.arc(x * W, y * H, radius, 0, Math.PI * 2);
+    ctx.fill();
+  }
+  ctx.restore();
+}
+
+function frame(now) {
+  const t = now * 0.001;
+  const bloom = 0.55 + 0.45 * Math.sin(t * 0.9);
+
+  ctx.fillStyle = "rgba(7, 5, 10, 0.34)";
+  ctx.fillRect(0, 0, W, H);
+
+  drawSmoke(t);
+
+  const rotY = Math.sin(t * 0.45) * 0.42;
+  const rotX = -0.22 + Math.cos(t * 0.35) * 0.08;
+
+  const projected = [];
+  for (const pt of points) {
+    const scaleBloom = pt.kind === "petal" ? (0.72 + 0.32 * bloom * pt.u) : 1;
+    const pr = project(pt.x * scaleBloom, pt.y, pt.z * scaleBloom, rotY, rotX);
+    projected.push({ pt, pr });
+  }
+
+  projected.sort((a, b) => b.pr.z - a.pr.z);
+
+  ctx.save();
+  ctx.globalCompositeOperation = "lighter";
+
+  for (const { pt, pr } of projected) {
+    if (pr.scale <= 0) continue;
+
+    const pulse = 0.72 + 0.28 * Math.sin(t * 3.2 + pt.phase);
+    let color;
+    if (pt.kind === "stem") {
+      color = `rgba(145, 220, 175, ${0.42 * pulse})`;
+    } else if (pt.isEdge) {
+      color = `rgba(255, 225, 245, ${0.85 * pulse})`;
+    } else if (pt.isCore) {
+      color = `rgba(255, 175, 215, ${0.75 * pulse})`;
+    } else {
+      const mix = Math.sin(pt.u * Math.PI);
+      const r = Math.round(210 + 45 * mix);
+      const g = Math.round(65 + 75 * (1 - mix));
+      const b = Math.round(145 + 65 * mix);
+      color = `rgba(${r}, ${g}, ${b}, ${0.55 * pulse})`;
+    }
+
+    const size = Math.max(1.1, pr.scale * (pt.isEdge ? 2.4 : 1.9) * DPR);
+    ctx.fillStyle = color;
+    ctx.fillRect(pr.sx - size * 0.5, pr.sy - size * 0.5, size, size);
+  }
+
+  ctx.restore();
+  requestAnimationFrame(frame);
+}
+requestAnimationFrame(frame);
+
+// تبديل بين "سامحيني" و "حقك عليا"
+const phrases = ["سامحيني", "حقك عليا"];
+let idx = 0;
+const msgEl = document.getElementById("msg");
+
+function swapPhrase() {
+  msgEl.classList.remove("show");
+  setTimeout(() => {
+    idx = (idx + 1) % phrases.length;
+    msgEl.textContent = phrases[idx];
+    msgEl.classList.add("show");
+  }, 450);
+}
+
+setInterval(swapPhrase, 3400);
+addEventListener("click", swapPhrase);
+</script>
+</body>
+</html>
