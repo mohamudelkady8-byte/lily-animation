@@ -1,301 +1,173 @@
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>3D Crimson Rose</title>
-  <style>
-    * { box-sizing: border-box; margin: 0; padding: 0; }
-    body {
-      background: #090306;
-      overflow: hidden;
-      display: grid;
-      place-items: center;
-      height: 100vh;
-      font-family: "Cairo", "Tajawal", system-ui, sans-serif;
-    }
-    canvas {
-      width: 100vw;
-      height: 100vh;
-      display: block;
-      filter: contrast(1.16) saturate(1.32);
-    }
-    .message-box {
-      position: fixed;
-      bottom: clamp(20px, 5.5vh, 56px);
-      left: 50%;
-      transform: translateX(-50%);
-      text-align: center;
-      pointer-events: none;
-      z-index: 10;
-      padding: 0 18px;
-      width: min(94vw, 760px);
-    }
-    .apology {
-      font-size: clamp(20px, 4.5vw, 35px);
-      font-weight: 700;
-      line-height: 1.55;
-      color: #ffe2ea;
-      text-shadow:
-        0 0 10px rgba(255, 75, 115, 0.92),
-        0 0 26px rgba(195, 22, 62, 0.8),
-        0 0 54px rgba(125, 10, 42, 0.6);
-      opacity: 0;
-      transform: translateY(12px) scale(0.97);
-      transition: opacity 0.85s ease, transform 0.85s ease;
-    }
-    .apology.show {
-      opacity: 1;
-      transform: translateY(0) scale(1);
-    }
-    .sub-hint {
-      margin-top: 6px;
-      font-size: 12px;
-      color: rgba(255, 195, 212, 0.45);
-    }
-  </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>To Tola ✦ A Little Surprise</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&family=Nunito:wght@600;800;900&display=swap');
+:root{--ink:#f8f2ff;--muted:#c9bddc;--pink:#ff9bd2;--lav:#c8a7ff;--blue:#8fd7ff}
+*{box-sizing:border-box} body{margin:0;min-height:100vh;color:var(--ink);font-family:'Cairo',sans-serif;background:radial-gradient(ellipse at 20% 15%,#45306f 0,transparent 35%),radial-gradient(ellipse at 85% 70%,#253b70 0,transparent 38%),linear-gradient(145deg,#090b1d,#17112e 55%,#101b36);overflow-x:hidden}
+body:before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.55;background-image:radial-gradient(#fff 1px,transparent 1.5px),radial-gradient(#c9a8ff 1px,transparent 1.5px);background-size:83px 83px,127px 127px;background-position:0 0,35px 48px;animation:twinkle 5s ease-in-out infinite alternate}
+@keyframes twinkle{to{opacity:.9;filter:brightness(1.7)}} @keyframes float{50%{transform:translateY(-13px) rotate(4deg)}} @keyframes appear{from{opacity:0;transform:translateY(15px) scale(.98)}to{opacity:1;transform:none}} @keyframes glow{50%{box-shadow:0 0 35px #d28dff88}}
+.wrap{position:relative;z-index:1;width:min(760px,92%);margin:auto;padding:28px 0 55px}.top{display:flex;justify-content:space-between;align-items:center;color:#d8c8f2;font:800 12px Nunito,sans-serif;letter-spacing:2px}.pill{border:1px solid #ffffff2c;border-radius:99px;padding:7px 12px;background:#ffffff0b}
+.hero{text-align:center;padding:56px 10px 32px}.planet{font-size:66px;display:inline-block;filter:drop-shadow(0 0 20px #d5a5ff);animation:float 4s ease-in-out infinite}.eyebrow{color:var(--pink);font:900 12px Nunito,sans-serif;letter-spacing:3px;margin:12px 0}.hero h1{font-size:clamp(38px,9vw,66px);line-height:1.15;margin:8px 0;background:linear-gradient(90deg,#fff,#e5baff,#91dfff);background-clip:text;color:transparent}.hero p{color:var(--muted);font-size:15px;line-height:1.9;max-width:510px;margin:12px auto 24px}
+button{font-family:inherit;cursor:pointer;border:0;color:#211632;font-weight:800;border-radius:15px;padding:13px 22px;background:linear-gradient(110deg,#ffb2dc,#c8a7ff 55%,#9de2ff);box-shadow:0 8px 26px #bd8cff3b;transition:.2s}button:hover{transform:translateY(-2px);filter:brightness(1.08)}button:active{transform:scale(.97)}
+.section{background:linear-gradient(145deg,#ffffff12,#ffffff06);border:1px solid #ffffff20;border-radius:24px;padding:23px;margin:17px 0;backdrop-filter:blur(8px);box-shadow:0 15px 50px #0002;animation:appear .6s both}.section h2{margin:0 0 7px;font-size:21px}.sub{color:var(--muted);font-size:13px;margin:0 0 18px}.date{display:flex;justify-content:center;gap:10px;align-items:center;flex-wrap:wrap;margin:20px 0}.date span{background:#ffffff12;border:1px solid #ffffff1c;border-radius:15px;padding:12px 17px;font:900 22px Nunito;color:#f5dcff}.date small{display:block;font:600 10px Cairo;color:#c9bddc;text-align:center}.cards{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}.card{background:#ffffff0c;border:1px solid #ffffff1a;border-radius:18px;padding:16px;text-align:center;min-height:125px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;cursor:pointer;transition:.2s}.card:hover{background:#ffffff17;transform:translateY(-3px)}.card .emoji{font-size:28px}.card strong{font-size:14px}.card small{color:var(--muted);font-size:11px}.message{display:none;margin-top:14px;padding:17px;border-radius:16px;background:#d9b8ff16;border:1px solid #d9b8ff40;color:#fff;line-height:1.9;animation:appear .35s}.message.show{display:block}.surprise{text-align:center}.surprise .box{font-size:62px;display:block;margin:10px auto;animation:float 3s infinite}.footer{text-align:center;color:#a99cbd;font-size:12px;padding:22px 0}.spark{color:#ffb5df}.hidden{display:none!important}
+@media(max-width:480px){.section{padding:18px}.cards{gap:9px}.card{padding:12px;min-height:115px}.hero{padding-top:42px}}
+
+.anime-guide{display:flex;align-items:center;gap:15px;background:#ffffff0b;border:1px solid #ffffff1b;border-radius:18px;padding:14px;margin-top:12px}
+.chibi{font-size:54px;line-height:1;filter:drop-shadow(0 0 15px #e4aaff);animation:float 3s ease-in-out infinite}
+.guide-bubble{background:#ffffff12;border:1px solid #ffffff20;border-radius:15px;padding:12px 14px;flex:1;color:#f5eaff;line-height:1.8;font-size:13px}
+.action-row{display:flex;gap:10px;flex-wrap:wrap;justify-content:center}
+.action-row button{flex:1;min-width:145px}
+.secret-paper{background:linear-gradient(135deg,#fff1fa,#e9ddff);color:#352344;border-radius:16px;padding:18px;line-height:2;margin-top:14px;display:none;box-shadow:0 10px 30px #0003;animation:appear .5s}
+.secret-paper.show{display:block}
+.wish-box{margin-top:14px;min-height:75px;border:1px dashed #d6b2ff66;border-radius:16px;padding:16px;text-align:center;color:#f4eaff;line-height:1.9;background:#ffffff09;display:none}
+.wish-box.show{display:block;animation:appear .35s}
+.cinema{display:none;position:fixed;inset:0;z-index:10;background:radial-gradient(ellipse at center,#35205d,#090b1d 70%);align-items:center;justify-content:center;text-align:center;padding:25px;overflow:hidden}
+.cinema.show{display:flex;animation:appear .7s}
+.cinema-inner{position:relative;z-index:2;max-width:560px}
+.cinema h2{font-size:clamp(32px,8vw,58px);background:linear-gradient(90deg,#fff,#ffb5df,#a6ddff);background-clip:text;color:transparent;margin:12px 0}
+.cinema p{color:#e6d9f6;line-height:2}
+.firework{position:absolute;font-size:25px;animation:burst 2.8s ease-out infinite;opacity:0}
+.firework:nth-child(1){left:12%;top:20%;animation-delay:.1s}.firework:nth-child(2){right:15%;top:28%;animation-delay:.7s}.firework:nth-child(3){left:25%;bottom:18%;animation-delay:1.2s}.firework:nth-child(4){right:23%;bottom:17%;animation-delay:1.8s}
+@keyframes burst{0%{transform:scale(.2) rotate(0);opacity:0}35%{opacity:1}100%{transform:scale(1.8) rotate(35deg);opacity:0}}
+.close-cinema{margin-top:18px;background:#ffffff20;color:white;border:1px solid #ffffff44}
+
+</style>
 </head>
 <body>
-<canvas id="c"></canvas>
+<div class="wrap">
+  <div class="top"><span>✦ LITTLE UNIVERSE</span><span class="pill">MADE FOR TOLA ♡</span></div>
+  <header class="hero">
+    <div class="planet">🌙</div>
+    <div class="eyebrow">A TINY END-OF-YEAR SURPRISE</div>
+    <h1>Hey, Tola!</h1>
+    <p>قبل ما السنة تخلص… فيه مفاجأة صغيرة مستنياكي هنا. مش رسالة عادية، دي شوية نجوم وكلام معمول مخصوص عشانك ✨</p>
+    <button onclick="document.getElementById('journey').scrollIntoView({behavior:'smooth'})">افتحي المفاجأة ↓</button>
+  </header>
 
-<div class="message-box">
-  <div id="msg" class="apology show">تولا انتي بجد من اعز واقرب واغلى الناس عندي</div>
-  <div class="sub-hint">اضغط للتبديل</div>
+  <section class="section" id="journey">
+    <h2>🌟 حكاية بدأت في يوم مميز</h2>
+    <p class="sub">مش لازم تكون عندنا صور وذكريات كتير عشان نحتفل ببداية لطيفة.</p>
+    <div class="date">
+      <span>10 <small>DAY</small></span><b class="spark">✦</b><span>MAY <small>MONTH</small></span><b class="spark">✦</b><span>2026 <small>YEAR</small></span>
+    </div>
+    <p style="text-align:center;color:#e5d8f6;line-height:1.9;margin:0">من اليوم ده بدأت صداقتنا… ودي لوحدها بداية تستاهل تتكتب في صفحة حلوة من السنة.</p>
+  </section>
+
+
+  <section class="section">
+    <h2>🪄 رسالة من حارس المجرة</h2>
+    <p class="sub">فيه شخصية صغيرة عندها كلام مخصوص ليكي يا تولا.</p>
+    <div class="anime-guide"><div class="chibi">🧙🏻‍♀️</div><div class="guide-bubble" id="guideText">مرحبًا يا تولا! أنا حارس المجرة الصغير… سمعت إن عندك مفاجأة مستنياكي. مستعدة؟ ✨</div></div>
+    <div class="action-row" style="margin-top:14px"><button onclick="guideTalk()">خلّيه يقول حاجة تانية</button></div>
+  </section>
+
+
+  <section class="section" id="friendshipTimer">
+    <h2>⏳ من يوم ما عرفنا بعض… لحد أول لحظة في 2027</h2>
+    <p class="sub">الوقت من 10 مايو 2026 لحد الساعة 12:00 منتصف الليل، بداية السنة الجديدة.</p>
+    <div class="date" style="gap:8px">
+      <span><b id="timerDays">000</b><small>يوم</small></span>
+      <span><b id="timerHours">00</b><small>ساعة</small></span>
+      <span><b id="timerMinutes">00</b><small>دقيقة</small></span>
+      <span><b id="timerSeconds">00</b><small>ثانية</small></span>
+    </div>
+    <p id="timerCaption" style="text-align:center;color:#e5d8f6;line-height:1.9;margin:0">كل ثانية بتقرّبنا من بداية سنة جديدة ✨</p>
+  </section>
+
+  <section class="section">
+    <h2>🎀 اختاري نجمة يا تولا</h2>
+    <p class="sub">كل نجمة مخبّية رسالة صغيرة. افتحيهم واحدة واحدة!</p>
+    <div class="cards">
+      <div class="card" onclick="reveal('m1')"><span class="emoji">💌</span><strong>رسالة من القلب</strong><small>اضغطي عشان تفتحيها</small></div>
+      <div class="card" onclick="reveal('m2')"><span class="emoji">😂</span><strong>إعلان مهم جدًا</strong><small>معلومة لا يمكن تجاهلها</small></div>
+      <div class="card" onclick="reveal('m3')"><span class="emoji">✨</span><strong>أمنية للسنة الجديدة</strong><small>افتحي أمنيتك</small></div>
+      <div class="card" onclick="reveal('m4')"><span class="emoji">🏆</span><strong>جائزة تولا</strong><small>مين يا ترى كسب؟</small></div>
+    </div>
+    <div id="m1" class="message">في بداية السنة الجديدة حبيت أقولك إنك أغلى وأعز وأحسن شخص عرفته السنة دي. ووجودك من الحاجات الحلوة اللي حصلتلي، ويا رب تفضلي دايمًا بخير وسعادة. ♡</div>
+    <div id="m2" class="message">تنبيه رسمي 🚨: تم اختيارك ضمن قائمة الأشخاص اللي مسموح لهم يضحكوا على نكاتي حتى لو كانت بايخة… والقرار نهائي 😂</div>
+    <div id="m3" class="message">إن شاء الله تكون سنة سعيدة عليكي، وتفرحي وتعملي كل اللي نفسك فيه، وتبقي مبسوطة دايمًا وشطورة، وإن شاء الله تحققي كل أمانيكِ فيها. سنة جميلة عليكي يا تولا! 🌠</div>
+    <div id="m4" class="message">🏅 جائزة ألطف صديقة بدأت معرفتها في 10 مايو تروح إلى… تولا طبعًا! مفيش تصويت ولا لجنة تحكيم 😂💗</div>
+  </section>
+
+
+  <section class="section">
+    <h2>💌 ظرف سري مخصوص ليكي</h2>
+    <p class="sub">الرسالة دي مستخبية… ومش هتظهر غير لما تفتحي الظرف.</p>
+    <div class="action-row"><button onclick="toggleSecret()">📩 افتحي الظرف السري</button></div>
+    <div class="secret-paper" id="secretPaper">يا تولا، يمكن الكلام مش دايمًا بيعرف يوصف قيمة الناس، بس حبيت أخلي عندك حاجة تفتكري بيها إنك شخص غالي ومميز. أتمنى تفضلي دايمًا بنفس روحك الحلوة، وتكون الأيام الجاية ألطف وأجمل عليكي. شكرًا على بداية الصداقة دي… ولسه في فصول حلوة جاية إن شاء الله. ♡</div>
+  </section>
+  <section class="section">
+    <h2>🌠 اسحبي أمنية من النجوم</h2>
+    <p class="sub">كل ضغطة هتطلعلك أمنية عشوائية للسنة الجديدة.</p>
+    <div class="action-row"><button onclick="randomWish()">✨ طلّعيلي أمنية</button></div>
+    <div class="wish-box" id="wishBox"></div>
+  </section>
+
+  <section class="section surprise">
+    <h2>🎁 آخر مفاجأة</h2>
+    <p class="sub">اضغطي على الهدية… بس استعدي للرسالة الأخيرة.</p>
+    <span class="box" id="gift">🎁</span>
+    <button onclick="openGift()">افتحي الهدية</button>
+    <div id="finalMessage" class="message" style="text-align:center">
+      <strong style="font-size:20px;color:#ffd2ec">Happy New Year, Tola! ✨</strong><br>
+      شكرًا إنك كنتِ جزء من 2026، ويا رب 2027 تكون سنة جميلة عليكي، مليانة حاجات تستاهليها. <br><br>
+      <span style="font-size:22px">See you in the next chapter ♡</span><br><br><button onclick="cinematicEnding()">شاهدي النهاية السينمائية ✨</button>
+    </div>
+  </section>
+  <div class="footer">MADE WITH ✦ FOR TOLA · 31 DEC 2026</div>
+</div>
+
+<div class="cinema" id="cinema">
+  <span class="firework">✨</span><span class="firework">🌟</span><span class="firework">💫</span><span class="firework">🎆</span>
+  <div class="cinema-inner"><div style="font-size:58px">🌙✨</div><div class="eyebrow">A NEW CHAPTER BEGINS</div><h2>Happy 2027, Tola!</h2><p>أتمنى تكون السنة دي بداية لكل حاجة حلوة،<br>وكل يوم فيها يقرّبك من أحلامك.</p><div style="font-size:30px;margin:12px">♡ ✦ ♡</div><button class="close-cinema" onclick="closeCinema()">العودة للموقع</button></div>
 </div>
 
 <script>
-const canvas = document.getElementById("c");
-const ctx = canvas.getContext("2d");
-
-let W, H, DPR;
-function resize() {
-  DPR = Math.min(window.devicePixelRatio || 1, 2);
-  W = canvas.width = Math.floor(innerWidth * DPR);
-  H = canvas.height = Math.floor(innerHeight * DPR);
+function reveal(id){
+  const el=document.getElementById(id);
+  const was=el.classList.contains('show');
+  document.querySelectorAll('.message').forEach(x=>x.classList.remove('show'));
+  if(!was) el.classList.add('show');
 }
-resize();
-addEventListener("resize", resize);
-
-const points = [];
-
-function buildRose(cfg) {
-  const layers = 6;
-  for (let l = 0; l < layers; l++) {
-    const layerRatio = l / (layers - 1);
-    const petalsInLayer = 4 + l;
-    const baseRadius = 0.22 + layerRatio * 1.38;
-    const baseHeight = -0.35 + layerRatio * 0.95;
-
-    for (let p = 0; p < petalsInLayer; p++) {
-      const angleOffset = (p / petalsInLayer) * Math.PI * 2 + l * 0.55;
-      const uSteps = 20;
-      const vSteps = 14;
-
-      for (let i = 0; i <= uSteps; i++) {
-        const u = i / uSteps;
-        const cup = Math.sin(u * Math.PI * 0.92);
-        const rimCurl = Math.pow(u, 2.4) * (0.28 + 0.32 * layerRatio);
-        const petalWidth = (0.38 + 0.52 * layerRatio) * Math.sin(u * Math.PI * 0.95 + 0.15);
-
-        for (let j = 0; j <= vSteps; j++) {
-          const v = (j / vSteps) * 2 - 1;
-          const notch = Math.cos(v * Math.PI * 0.5);
-          const localAngle = angleOffset + v * 0.52 * (0.55 + 0.45 * u);
-          const r = baseRadius + cup * (0.25 + 0.38 * layerRatio) * notch - rimCurl * 0.35;
-
-          const x = Math.cos(localAngle) * r + v * petalWidth * 0.22;
-          const z = Math.sin(localAngle) * r - rimCurl * 0.25;
-          const y =
-            baseHeight
-            - cup * (0.55 + 0.45 * (1 - layerRatio))
-            + rimCurl * 0.65
-            + Math.pow(Math.abs(v), 1.8) * 0.12 * u;
-
-          const isEdge = Math.abs(v) > 0.88 || i > uSteps - 2;
-          const isCore = layerRatio < 0.32;
-
-          points.push({
-            x: cfg.x + x * cfg.scale,
-            y: cfg.y + y * cfg.scale,
-            z: cfg.z + z * cfg.scale,
-            rNorm: layerRatio,
-            u,
-            isEdge,
-            isCore,
-            phase: cfg.phase + layerRatio * 2.4 + u * 1.5,
-            kind: "petal"
-          });
-        }
-      }
-    }
-  }
-
-  for (let i = 0; i < 110; i++) {
-    const t = i / 110;
-    const ang = t * 14;
-    const rad = 0.055;
-    points.push({
-      x: cfg.x + Math.cos(ang) * rad,
-      y: cfg.y + 0.45 + t * 2.85 * cfg.scale,
-      z: cfg.z + Math.sin(ang) * rad,
-      rNorm: t,
-      isEdge: false,
-      isCore: false,
-      phase: cfg.phase + t * 3.1,
-      kind: "stem"
-    });
-  }
-
-  const leaves = [
-    { t: 0.36, side: -1, tilt: 0.55 },
-    { t: 0.58, side:  1, tilt: -0.55 }
-  ];
-  for (const lf of leaves) {
-    const ly = cfg.y + 0.45 + lf.t * 2.85 * cfg.scale;
-    for (let i = 0; i <= 14; i++) {
-      const u = i / 14;
-      const w = Math.sin(u * Math.PI) * 0.34;
-      for (let j = -4; j <= 4; j++) {
-        const v = j / 4;
-        const lx = lf.side * (0.08 + u * 0.85) * cfg.scale;
-        const lz = v * w * (1 - Math.abs(u - 0.5) * 0.4) * cfg.scale;
-        const yOff = (Math.sin(u * Math.PI) * 0.14 - Math.abs(v) * 0.05 + u * lf.tilt * 0.35) * cfg.scale;
-        points.push({
-          x: cfg.x + lx,
-          y: ly + yOff,
-          z: cfg.z + lz,
-          rNorm: u,
-          isEdge: Math.abs(v) === 1,
-          isCore: false,
-          phase: cfg.phase + u * 2,
-          kind: "leaf"
-        });
-      }
-    }
-  }
+function openGift(){
+  document.getElementById('gift').textContent='💝';
+  document.getElementById('finalMessage').classList.add('show');
 }
 
-buildRose({ x: 0, y: -0.15, z: 0, scale: 1.08, phase: 0 });
+function toggleSecret(){document.getElementById('secretPaper').classList.toggle('show');}
+const wishes=['يا رب تلاقي في كل يوم سبب جديد يخليكي تبتسمي. 💗','يا رب كل خطوة تاخديها تقرّبك من حلم نفسك فيه. 🌟','يا رب السنة دي تكون مليانة نجاحات ومفاجآت حلوة. 🎀','يا رب تفضلي محاطة بناس بتحبلك الخير وبتفرح لفرحتك. 🫶','يا رب كل حاجة مستنياها تيجي في وقتها الأحلى. 🌷','يا رب تضحكي من قلبك كتير، وتكون أيامك أخف وأجمل. ✨'];
+function randomWish(){const box=document.getElementById('wishBox');box.textContent=wishes[Math.floor(Math.random()*wishes.length)];box.classList.remove('show');void box.offsetWidth;box.classList.add('show');}
+const guideLines=['مهمتي النهارده أقولك إنك تستاهلي سنة مليانة حاجات جميلة يا تولا! 🌷','تم رصد كمية كبيرة من اللطافة هنا… غالبًا السبب إنك فتحتي الموقع! 😂','نصيحة حارس المجرة: متبطليش تحلمي، انتي قدها! ⭐','المفاجآت خلصت؟ لأ طبعًا… لسه السنة الجديدة فيها كتير! 🎁'];
+function guideTalk(){document.getElementById('guideText').textContent=guideLines[Math.floor(Math.random()*guideLines.length)];}
+function cinematicEnding(){document.getElementById('cinema').classList.add('show');}
+function closeCinema(){document.getElementById('cinema').classList.remove('show');}
 
-const smoke = Array.from({ length: 26 }, (_, i) => ({
-  x: Math.random(),
-  y: Math.random(),
-  r: 0.18 + Math.random() * 0.26,
-  speed: 0.00022 + Math.random() * 0.0003,
-  phase: i * 1.6
-}));
 
-function project(x, y, z, rotY, rotX) {
-  let c = Math.cos(rotY), s = Math.sin(rotY);
-  let x1 = x * c - z * s;
-  let z1 = x * s + z * c;
-
-  c = Math.cos(rotX); s = Math.sin(rotX);
-  let y2 = y * c - z1 * s;
-  let z2 = y * s + z1 * c;
-
-  const fov = 4.6;
-  const scale = fov / (fov + z2 + 3.4);
-  return {
-    sx: W * 0.5 + x1 * scale * Math.min(W, H) * 0.29,
-    sy: H * 0.47 + y2 * scale * Math.min(W, H) * 0.29,
-    scale,
-    z: z2
-  };
+const friendshipStart = new Date(2026, 4, 10, 0, 0, 0).getTime();
+const newYearMoment = new Date(2027, 0, 1, 0, 0, 0).getTime();
+function updateFriendshipTimer(){
+  const now = Date.now();
+  const elapsed = Math.max(0, Math.min(now, newYearMoment) - friendshipStart);
+  let seconds = Math.floor(elapsed / 1000);
+  const days = Math.floor(seconds / 86400); seconds %= 86400;
+  const hours = Math.floor(seconds / 3600); seconds %= 3600;
+  const minutes = Math.floor(seconds / 60); seconds %= 60;
+  document.getElementById('timerDays').textContent = String(days).padStart(3,'0');
+  document.getElementById('timerHours').textContent = String(hours).padStart(2,'0');
+  document.getElementById('timerMinutes').textContent = String(minutes).padStart(2,'0');
+  document.getElementById('timerSeconds').textContent = String(seconds).padStart(2,'0');
+  document.getElementById('timerCaption').textContent =
+    now < newYearMoment
+      ? 'من 10 مايو… والعدّ مستمر لحد أول لحظة في 2027 ✨'
+      : 'وصلنا لأول لحظة في 2027! سنة جديدة وبداية حلوة لصداقتنا 💜';
 }
+updateFriendshipTimer();
+setInterval(updateFriendshipTimer, 1000);
 
-function drawSmoke(t) {
-  ctx.save();
-  ctx.globalCompositeOperation = "screen";
-  for (const p of smoke) {
-    const y = ((p.y - t * p.speed * 1000) % 1 + 1) % 1;
-    const x = p.x + Math.sin(t * 0.55 + p.phase) * 0.05;
-    const radius = p.r * Math.max(W, H);
-    const g = ctx.createRadialGradient(x * W, y * H, radius * 0.05, x * W, y * H, radius);
-    g.addColorStop(0, "rgba(195, 28, 68, 0.10)");
-    g.addColorStop(0.55, "rgba(92, 10, 34, 0.05)");
-    g.addColorStop(1, "rgba(0, 0, 0, 0)");
-    ctx.fillStyle = g;
-    ctx.beginPath();
-    ctx.arc(x * W, y * H, radius, 0, Math.PI * 2);
-    ctx.fill();
-  }
-  ctx.restore();
-}
-
-function frame(now) {
-  const t = now * 0.001;
-  const bloom = 0.86 + 0.14 * Math.sin(t * 0.95);
-
-  ctx.fillStyle = "rgba(9, 3, 6, 0.34)";
-  ctx.fillRect(0, 0, W, H);
-
-  drawSmoke(t);
-
-  const rotY = t * 0.42;
-  const rotX = -0.34 + Math.sin(t * 0.35) * 0.08;
-
-  const projected = [];
-  for (const pt of points) {
-    const factor = pt.kind === "petal" ? (0.84 + 0.18 * bloom * pt.rNorm) : 1;
-    const pr = project(pt.x * factor, pt.y, pt.z * factor, rotY, rotX);
-    projected.push({ pt, pr });
-  }
-
-  projected.sort((a, b) => b.pr.z - a.pr.z);
-
-  ctx.save();
-  ctx.globalCompositeOperation = "lighter";
-
-  for (const { pt, pr } of projected) {
-    if (pr.scale <= 0) continue;
-    const pulse = 0.74 + 0.26 * Math.sin(t * 3.1 + pt.phase);
-
-    let color;
-    if (pt.kind === "stem" || pt.kind === "leaf") {
-      color = `rgba(98, 198, 132, ${0.46 * pulse})`;
-    } else if (pt.isEdge) {
-      color = `rgba(255, 200, 214, ${0.9 * pulse})`;
-    } else if (pt.isCore) {
-      color = `rgba(145, 10, 36, ${0.84 * pulse})`;
-    } else {
-      const m = pt.rNorm;
-      const r = Math.round(175 + 78 * m);
-      const g = Math.round(14 + 46 * m);
-      const b = Math.round(36 + 52 * m);
-      color = `rgba(${r}, ${g}, ${b}, ${0.66 * pulse})`;
-    }
-
-    const size = Math.max(1.2, pr.scale * (pt.isEdge ? 2.4 : 1.95) * DPR);
-    ctx.fillStyle = color;
-    ctx.fillRect(pr.sx - size * 0.5, pr.sy - size * 0.5, size, size);
-  }
-
-  ctx.restore();
-  requestAnimationFrame(frame);
-}
-requestAnimationFrame(frame);
-
-const phrases = [
-  "تولا انتي بجد من اعز واقرب واغلى الناس عندي",
-  "واسف لو كنت ضايقتك امبارح بس كنت مخنوق ومن غير قصدي",
-  "وانا ميهونش عليا زعلك",
-  "سامحيني وحقك عليا"
-];
-let idx = 0;
-const msgEl = document.getElementById("msg");
-
-function swapPhrase() {
-  msgEl.classList.remove("show");
-  setTimeout(() => {
-    idx = (idx + 1) % phrases.length;
-    msgEl.textContent = phrases[idx];
-    msgEl.classList.add("show");
-  }, 450);
-}
-
-setInterval(swapPhrase, 3600);
-addEventListener("click", swapPhrase);
 </script>
 </body>
 </html>
